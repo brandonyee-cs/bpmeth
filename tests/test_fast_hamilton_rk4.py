@@ -31,8 +31,8 @@ def test_drift_track():
     
     PolyMagnet_drift = bpmeth.PolySegment(length=length, h=h, comp=comp)
     line=xt.Line([xt.Drift(length=length)])
-    line.config.XTRACK_USE_EXACT_DRIFTS = True
-    line.reset_s_at_end_turn=False
+    line.configure_drift_model(model="exact")
+    line.skip_end_turn_actions = True
     
     p0 = xt.Particles(x=0.1, px=0.01, y=0.2, py=0.03, delta=0.1, zeta=0.01)
     p1 = p0.copy()
@@ -58,7 +58,7 @@ def test_bend_track():
     
     PolyMagnet_bend = bpmeth.PolySegment(length=length, h=h, comp=comp)
     line=xt.Line([xt.Bend(k0=b[0], angle=h*length, length=length)])
-    line.reset_s_at_end_turn=False
+    line.skip_end_turn_actions = True
     
     p0 = xt.Particles(x=0.1, px=0.01, y=0.2, py=0.03, delta=0.1, zeta=0.01)
     p1 = p0.copy()
@@ -84,7 +84,7 @@ def test_quad_track():
     
     PolyMagnet_quad = bpmeth.PolySegment(length=length, h=h, comp=comp)
     line=xt.Line([xt.Quadrupole(k1=b[1], length=length)])
-    line.reset_s_at_end_turn=False
+    line.skip_end_turn_actions = True
     
     p0 = xt.Particles(x=0.1, px=0.01, y=0.2, py=0.03, delta=0.1, zeta=0.01)
     p1 = p0.copy()
@@ -111,7 +111,7 @@ def test_combined_function_track():
     
     PolyMagnet_combined = bpmeth.PolySegment(length=length, h=h, comp=comp)
     line=xt.Line([xt.Bend(k0=b[0], k1=b[1], angle=h*length, length=length)])
-    line.reset_s_at_end_turn=False
+    line.skip_end_turn_actions = True
     
     p0 = xt.Particles(x=0.1, px=0.01, y=0.2, py=0.03, delta=0.1, zeta=0.01)
     p1 = p0.copy()
