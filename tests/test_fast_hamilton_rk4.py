@@ -2,6 +2,7 @@ import numpy as np
 import xtrack as xt
 import bpmeth
 import sympy as sp
+from bpmeth.polyhamiltonian_3_3_h import bfield
 
 
 p0c=1e9
@@ -125,6 +126,17 @@ def test_combined_function_track():
     assert np.isclose(p1.py, p2.py)
     assert np.isclose(p1.delta, p2.delta)
     assert np.isclose(p1.zeta, p2.zeta)
+
+
+def test_solenoid_field_on_axis():
+    comp = np.zeros((9, 4), dtype=np.float64)
+    comp[0] = [0.125, -0.5, 0.25, 1.0]
+    for s in (-1.0, 0.0, 0.25, 1.0):
+        # On the reference orbit the longitudinal field is the input polynomial.
+        expected = np.polynomial.polynomial.polyval(s, comp[0])
+        field = bfield(0.0, 0.0, s, 0.2, comp)
+        np.testing.assert_allclose(field, [0.0, 0.0, expected])
+
 
 def test_solenoid_track():
     comp = np.zeros((9, 4), dtype=np.float64)
